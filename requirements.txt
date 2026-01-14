@@ -1,29 +1,28 @@
 # Framework API
-fastapi==0.109.0
-uvicorn[standard]==0.27.0
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
 
 # Base de données
-sqlalchemy==2.0.25
-psycopg2-binary==2.9.9
-geoalchemy2==0.14.3
+sqlalchemy>=2.0.25
+psycopg2-binary>=2.9.9
+geoalchemy2>=0.14.3
 
 # Validation et configuration
-pydantic==2.5.3
-pydantic-settings==2.1.0
-python-dotenv==1.0.0
+# On utilise des versions plus récentes pour assurer le support SSL et les builds
+pydantic>=2.9.0
+pydantic-settings>=2.4.0
+python-dotenv>=1.0.0
 
 # Géospatial
-shapely==2.0.2
-geojson==3.1.0
-numpy<2
+shapely>=2.0.2
+geojson>=3.1.0
+numpy<2.0.0
 
-# CORS
-python-multipart==0.0.6
+# CORS et Utilitaires
+python-multipart>=0.0.6
+python-dateutil>=2.8.2
+httpx>=0.26.0
 
-# Tests
-pytest==7.4.4
-pytest-asyncio==0.23.3
-httpx==0.26.0
-
-# Utilitaires
-python-dateutil==2.8.2
+# Tests (Optionnel sur Render, mais bon pour la cohérence)
+pytest>=7.4.4
+pytest-asyncio>=0.23.3
