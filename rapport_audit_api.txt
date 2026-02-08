@@ -1,0 +1,2601 @@
+================================================================================
+ RAPPORT D'AUDIT API - 2026-02-08 12:11:00
+ Base URL: http://localhost:8000/api/v1
+================================================================================
+
+--------------------------------------------------------------------------------
+TEST: Health Check
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/health
+RESP: Status 404 (0.004s)
+BODY:
+{
+  "detail": "Not Found"
+}
+
+--------------------------------------------------------------------------------
+TEST: Liste des sources
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/sources/
+RESP: Status 500 (2.159s)
+BODY:
+{
+  "detail": "Une erreur interne s'est produite",
+  "error": "3 validation errors:\n  {'type': 'missing', 'loc': ('response', 'items', 0, 'code'), 'msg': 'Field required', 'input': <SourceDonnees(id=1, nom='Rapport Agriculture 2025')>, 'url': 'https://errors.pydantic.dev/2.5/v/missing'}\n  {'type': 'missing', 'loc': ('response', 'items', 1, 'code'), 'msg': 'Field required', 'input': <SourceDonnees(id=2, nom='Base de donn‚es halieutiques')>, 'url': 'https://errors.pydantic.dev/2.5/v/missing'}\n  {'type': 'missing', 'loc': ('response', 'items', 2, 'code'), 'msg': 'Field required', 'input': <SourceDonnees(id=3, nom='Inventaire infrastructures 2025')>, 'url': 'https://errors.pydantic.dev/2.5/v/missing'}\n"
+}
+
+SKIP: Détail d'une source - ID manquant pour source_id
+
+--------------------------------------------------------------------------------
+TEST: Liste des filières
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/filieres/
+RESP: Status 200 (2.866s)
+BODY:
+{
+  "total": 3,
+  "items": [
+    {
+      "nom": "Agriculture",
+      "code": "AGR",
+      "description": "Production agricole et cultures",
+      "couleur": "#2ECC71",
+      "icone": null,
+      "id": 1,
+      "created_at": "2026-01-09T22:29:08.837801"
+    },
+    {
+      "nom": "Élevage",
+      "code": "ELV",
+      "description": "Production animale et pastorale",
+      "couleur": "#E67E22",
+      "icone": null,
+      "id": 2,
+      "created_at": "2026-01-09T22:29:08.837801"
+    },
+    {
+      "nom": "Pêche",
+      "code": "PCH",
+      "description": "Pêche maritime, continentale et aquaculture",
+      "couleur": "#3498DB",
+      "icone": null,
+      "id": 3,
+      "created_at": "2026-01-09T22:29:08.837801"
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Recherche filière
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/filieres/search
+ARGS: {"q": "agr"}
+RESP: Status 200 (1.843s)
+BODY:
+[
+  {
+    "nom": "Agriculture",
+    "code": "AGR",
+    "description": "Production agricole et cultures",
+    "couleur": "#2ECC71",
+    "icone": null,
+    "id": 1,
+    "created_at": "2026-01-09T22:29:08.837801"
+  }
+]
+
+--------------------------------------------------------------------------------
+TEST: Détail filière
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/filieres/1
+RESP: Status 200 (1.842s)
+BODY:
+{
+  "nom": "Agriculture",
+  "code": "AGR",
+  "description": "Production agricole et cultures",
+  "couleur": "#2ECC71",
+  "icone": null,
+  "id": 1,
+  "created_at": "2026-01-09T22:29:08.837801"
+}
+
+--------------------------------------------------------------------------------
+TEST: Catégories d'une filière
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/filieres/1/categories
+RESP: Status 200 (1.736s)
+BODY:
+{
+  "filiere_id": 1,
+  "filiere_nom": "Agriculture",
+  "total": 2,
+  "categories": [
+    {
+      "id": 2,
+      "description": "Cacao, cafe, coton, huile de palme",
+      "filiere_id": 1,
+      "nom": "Cultures exportables"
+    },
+    {
+      "id": 1,
+      "description": "Manioc, mais, igname, taro",
+      "filiere_id": 1,
+      "nom": "Cultures vivrieres"
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Produits d'une filière
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/filieres/1/produits
+RESP: Status 200 (2.258s)
+BODY: (Tronqué - Taille 3541 chars)
+{
+  "filiere_id": 1,
+  "filiere_nom": "Agriculture",
+  "total": 12,
+  "produits": [
+    {
+      "id": 32,
+      "nom_scientifique": null,
+      "unite_mesure": null,
+      "icone": null,
+      "created_at": "2026-02-08T07:38:30.690866",
+      "code": "PR-ARA",
+      "nom": "Arachide",
+      "categorie_id": 1,
+      "description": null,
+      "couleur": null
+    },
+    {
+      "id": 30,
+      "nom_scientifique": null,
+      "unite_mesure": null,
+      "icone": null,
+      "created_at": "2026-02-08T07:38:29.951240",
+      "code": "PR-BAN",
+      "nom": "Banane plantain",
+      "categorie_id": 1,
+      "description": null,
+      "couleur": null
+    },
+    {
+      "id": 21,
+      "nom_scientifique": null,
+      "unite_mesure": "tonnes",
+      "icone": null,
+      "created_at": "2026-01-13T13:10:32.106634",
+      "code": "CAC",
+      "nom": "Cacao",
+      "categorie_id": 2,
+      "description": "Culture dexportation",
+      "couleur": null
+    },
+    {
+      "id": 22,
+      "nom_scientifique": null,
+      "unite_mesure": "tonnes",
+      "icone": null,
+      "created_at": "2026-01-13T13:10:32.106634",
+      "code": "CAF",
+      "nom": "Cafe",
+      "categorie_id": 2,
+      "description": "Culture dexportation",
+      "couleur": null
+    },
+    {
+      "id": 35,
+      "nom_scientifique": null,
+      "unite_mesure": null,
+      "icone": null,
+      "created_at": "2026-02-08T07:51:29.246166",
+      "code": "PR-CAP",
+      "nom": "Caprin",
+      "categorie_id": 2,
+      "description": null,
+      "couleur": null
+    },
+    {
+      "id": 31,
+      "nom_scientifique": null,
+      "unite_mesure": null,
+      "icone": null,
+      "created_at": "2026-02-08T07:38:30.306842",
+      "code": "PR-COT",
+      "nom": "Coton",
+      "categorie_id": 1,
+      "description": null,
+      "couleur": null
+    },
+    {
+      "id": 34,
+      "nom_scientifique": null,
+      "unite_mesure": null,
+      "icone": null,
+      "created_at": "2026-02-08T07:38:31.311149",
+      "code": "PR-IGN",
+      "n
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Liste des catégories (Global)
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/categories/
+RESP: Status 200 (2.023s)
+BODY:
+{
+  "total": 7,
+  "items": [
+    {
+      "nom": "Cultures vivrieres",
+      "filiere_id": 1,
+      "description": "Manioc, mais, igname, taro",
+      "id": 1
+    },
+    {
+      "nom": "Cultures exportables",
+      "filiere_id": 1,
+      "description": "Cacao, cafe, coton, huile de palme",
+      "id": 2
+    },
+    {
+      "nom": "Bovins",
+      "filiere_id": 2,
+      "description": "Vaches et boeufs",
+      "id": 3
+    },
+    {
+      "nom": "Ovins",
+      "filiere_id": 2,
+      "description": "Moutons et chevres",
+      "id": 4
+    },
+    {
+      "nom": "Volailles",
+      "filiere_id": 2,
+      "description": "Poulets, dindes",
+      "id": 5
+    },
+    {
+      "nom": "Eau douce",
+      "filiere_id": 3,
+      "description": "Lacs et rivieres",
+      "id": 6
+    },
+    {
+      "nom": "Littoral",
+      "filiere_id": 3,
+      "description": "Zones cotieres",
+      "id": 7
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Détail catégorie
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/categories/2
+RESP: Status 200 (1.559s)
+BODY:
+{
+  "nom": "Cultures exportables",
+  "filiere_id": 1,
+  "description": "Cacao, cafe, coton, huile de palme",
+  "id": 2
+}
+
+--------------------------------------------------------------------------------
+TEST: Produits d'une catégorie
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/categories/2/produits
+RESP: Status 200 (2.002s)
+BODY:
+{
+  "categorie_id": 2,
+  "categorie_nom": "Cultures exportables",
+  "total": 4,
+  "produits": [
+    {
+      "id": 21,
+      "nom_scientifique": null,
+      "unite_mesure": "tonnes",
+      "icone": null,
+      "created_at": "2026-01-13T13:10:32.106634",
+      "code": "CAC",
+      "nom": "Cacao",
+      "categorie_id": 2,
+      "description": "Culture dexportation",
+      "couleur": null
+    },
+    {
+      "id": 22,
+      "nom_scientifique": null,
+      "unite_mesure": "tonnes",
+      "icone": null,
+      "created_at": "2026-01-13T13:10:32.106634",
+      "code": "CAF",
+      "nom": "Cafe",
+      "categorie_id": 2,
+      "description": "Culture dexportation",
+      "couleur": null
+    },
+    {
+      "id": 35,
+      "nom_scientifique": null,
+      "unite_mesure": null,
+      "icone": null,
+      "created_at": "2026-02-08T07:51:29.246166",
+      "code": "PR-CAP",
+      "nom": "Caprin",
+      "categorie_id": 2,
+      "description": null,
+      "couleur": null
+    },
+    {
+      "id": 36,
+      "nom_scientifique": null,
+      "unite_mesure": null,
+      "icone": null,
+      "created_at": "2026-02-08T07:51:29.686152",
+      "code": "PR-POR",
+      "nom": "Porcin",
+      "categorie_id": 2,
+      "description": null,
+      "couleur": null
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Liste des régions
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/regions/
+RESP: Status 200 (8.264s)
+BODY: (Tronqué - Taille 2731 chars)
+{
+  "total": 10,
+  "items": [
+    {
+      "nom": "EXTREME-NORD",
+      "code_region": "EN",
+      "chef_lieu": "Maroua",
+      "superficie_km2": 34263.0,
+      "population": 3900000,
+      "id": 4,
+      "created_at": "2026-01-12T13:14:57.386865",
+      "updated_at": "2026-01-12T13:14:57.386865"
+    },
+    {
+      "nom": "ADAMAOUA",
+      "code_region": "AD",
+      "chef_lieu": "Ngaound‚r‚",
+      "superficie_km2": 63701.0,
+      "population": 1200000,
+      "id": 1,
+      "created_at": "2026-01-12T13:14:57.386865",
+      "updated_at": "2026-01-12T13:14:57.386865"
+    },
+    {
+      "nom": "CENTRE",
+      "code_region": "CE",
+      "chef_lieu": "Yaound‚",
+      "superficie_km2": 68953.0,
+      "population": 4159000,
+      "id": 2,
+      "created_at": "2026-01-12T13:14:57.386865",
+      "updated_at": "2026-01-12T13:14:57.386865"
+    },
+    {
+      "nom": "EST",
+      "code_region": "ES",
+      "chef_lieu": "Bertoua",
+      "superficie_km2": 109002.0,
+      "population": 800000,
+      "id": 3,
+      "created_at": "2026-01-12T13:14:57.386865",
+      "updated_at": "2026-01-12T13:14:57.386865"
+    },
+    {
+      "nom": "LITTORAL",
+      "code_region": "LT",
+      "chef_lieu": "Douala",
+      "superficie_km2": 20248.0,
+      "population": 3174000,
+      "id": 5,
+      "created_at": "2026-01-12T13:14:57.386865",
+      "updated_at": "2026-01-12T13:14:57.386865"
+    },
+    {
+      "nom": "NORD",
+      "code_region": "NO",
+      "chef_lieu": "Garoua",
+      "superficie_km2": 66090.0,
+      "population": 2297000,
+      "id": 6,
+      "created_at": "2026-01-12T13:14:57.386865",
+      "updated_at": "2026-01-12T13:14:57.386865"
+    },
+    {
+      "nom": "NORD-OUEST",
+      "code_region": "NW",
+      "chef_lieu": "Bamenda",
+      "superficie_km2": 17812.0,
+      "population": 2126000,
+      "id": 7,
+      "created_at": "2026-01-12T13:14:57.386865",
+      "updated_at": "2026-01-12T13:14:57.386865"
+    },
+    {
+      "nom": "OUEST",
+      "code_region": "OU",
+      "chef_lieu": "Baf
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Recherche région
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/regions/search
+ARGS: {"q": "No"}
+RESP: Status 200 (1.829s)
+BODY:
+[
+  {
+    "nom": "EXTREME-NORD",
+    "code_region": "EN",
+    "chef_lieu": "Maroua",
+    "superficie_km2": 34263.0,
+    "population": 3900000,
+    "id": 4,
+    "created_at": "2026-01-12T13:14:57.386865",
+    "updated_at": "2026-01-12T13:14:57.386865"
+  },
+  {
+    "nom": "NORD",
+    "code_region": "NO",
+    "chef_lieu": "Garoua",
+    "superficie_km2": 66090.0,
+    "population": 2297000,
+    "id": 6,
+    "created_at": "2026-01-12T13:14:57.386865",
+    "updated_at": "2026-01-12T13:14:57.386865"
+  },
+  {
+    "nom": "NORD-OUEST",
+    "code_region": "NW",
+    "chef_lieu": "Bamenda",
+    "superficie_km2": 17812.0,
+    "population": 2126000,
+    "id": 7,
+    "created_at": "2026-01-12T13:14:57.386865",
+    "updated_at": "2026-01-12T13:14:57.386865"
+  }
+]
+
+--------------------------------------------------------------------------------
+TEST: Détail région
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/regions/4
+RESP: Status 200 (1.325s)
+BODY:
+{
+  "nom": "EXTREME-NORD",
+  "code_region": "EN",
+  "chef_lieu": "Maroua",
+  "superficie_km2": 34263.0,
+  "population": 3900000,
+  "id": 4,
+  "created_at": "2026-01-12T13:14:57.386865",
+  "updated_at": "2026-01-12T13:14:57.386865"
+}
+
+--------------------------------------------------------------------------------
+TEST: Départements d'une région
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/regions/4/departements
+RESP: Status 200 (2.048s)
+BODY:
+{
+  "region_id": 4,
+  "region_nom": "EXTREME-NORD",
+  "total": 6,
+  "departements": [
+    {
+      "nom": "DIAMAR,",
+      "code_departement": "EN_DI",
+      "chef_lieu": "Maroua",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 10,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    },
+    {
+      "nom": "LOGONE-ET-CHARI",
+      "code_departement": "EN_LC",
+      "chef_lieu": "Kouss‚ri",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 11,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    },
+    {
+      "nom": "MAYO-DANAY",
+      "code_departement": "EN_MD",
+      "chef_lieu": "Yagoua",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 12,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    },
+    {
+      "nom": "MAYO-KANI",
+      "code_departement": "EN_MK",
+      "chef_lieu": "Ka‚l‚",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 13,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    },
+    {
+      "nom": "MAYO-SAVA",
+      "code_departement": "EN_MS",
+      "chef_lieu": "Mora",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 14,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    },
+    {
+      "nom": "MAYO-TSANAGA",
+      "code_departement": "EN_MT",
+      "chef_lieu": "Mokolo",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 15,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Productions d'une région
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/regions/4/productions
+ARGS: {"limit": 5}
+RESP: Status 200 (3.178s)
+BODY: (Tronqué - Taille 2719 chars)
+{
+  "region_id": 4,
+  "region_nom": "EXTREME-NORD",
+  "annee": null,
+  "statistiques": {
+    "region_id": 4,
+    "annee": null,
+    "quantite_totale": 6290.0,
+    "valeur_totale_fcfa": 0.0,
+    "nombre_productions": 20
+  },
+  "total": 5,
+  "productions": [
+    {
+      "produit_id": 36,
+      "commune_id": 104,
+      "region_id": 4,
+      "saison": "Saison A",
+      "valeur_fcfa": null,
+      "rendement": null,
+      "source_donnees": null,
+      "notes": null,
+      "updated_at": "2026-02-08T07:56:22.629229",
+      "departement_id": 11,
+      "id": 93,
+      "annee": 2025,
+      "quantite": 80.0,
+      "superficie_ha": null,
+      "nombre_producteurs": null,
+      "fiabilite": null,
+      "created_at": "2026-02-08T07:56:22.629229"
+    },
+    {
+      "produit_id": 35,
+      "commune_id": 104,
+      "region_id": 4,
+      "saison": "Saison A",
+      "valeur_fcfa": null,
+      "rendement": null,
+      "source_donnees": null,
+      "notes": null,
+      "updated_at": "2026-02-08T07:56:22.629229",
+      "departement_id": 11,
+      "id": 92,
+      "annee": 2025,
+      "quantite": 100.0,
+      "superficie_ha": null,
+      "nombre_producteurs": null,
+      "fiabilite": null,
+      "created_at": "2026-02-08T07:56:22.629229"
+    },
+    {
+      "produit_id": 27,
+      "commune_id": 104,
+      "region_id": 4,
+      "saison": "Saison A",
+      "valeur_fcfa": null,
+      "rendement": null,
+      "source_donnees": null,
+      "notes": null,
+      "updated_at": "2026-02-08T07:56:22.629229",
+      "departement_id": 11,
+      "id": 91,
+      "annee": 2025,
+      "quantite": 50.0,
+      "superficie_ha": null,
+      "nombre_producteurs": null,
+      "fiabilite": null,
+      "created_at": "2026-02-08T07:56:22.629229"
+    },
+    {
+      "produit_id": 34,
+      "commune_id": 104,
+      "region_id": 4,
+      "saison": "Saison A",
+      "valeur_fcfa": null,
+      "rendement": null,
+      "source_donnees": null,
+      "notes": null,
+      "updated_at": "2026-02-08T07:45:30.306846",
+      "depa
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Liste départements (Global)
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/departements/
+RESP: Status 200 (5.120s)
+BODY: (Tronqué - Taille 17215 chars)
+{
+  "total": 58,
+  "items": [
+    {
+      "nom": "LOGONE-ET-CHARI",
+      "code_departement": "EN_LC",
+      "chef_lieu": "Kouss‚ri",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 11,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    },
+    {
+      "nom": "MAYO-DANAY",
+      "code_departement": "EN_MD",
+      "chef_lieu": "Yagoua",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 12,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    },
+    {
+      "nom": "MAYO-KANI",
+      "code_departement": "EN_MK",
+      "chef_lieu": "Ka‚l‚",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 13,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    },
+    {
+      "nom": "MAYO-SAVA",
+      "code_departement": "EN_MS",
+      "chef_lieu": "Mora",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 14,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    },
+    {
+      "nom": "MAYO-TSANAGA",
+      "code_departement": "EN_MT",
+      "chef_lieu": "Mokolo",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 4,
+      "id": 15,
+      "created_at": "2026-01-12T13:23:48.926741",
+      "updated_at": "2026-01-12T13:23:48.926741"
+    },
+    {
+      "nom": "DJ,REM",
+      "code_departement": "AD_DJ",
+      "chef_lieu": "Tibati",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 1,
+      "id": 1,
+      "created_at": "2026-01-12T13:22:52.541845",
+      "updated_at": "2026-01-12T13:22:52.541845"
+    },
+    {
+      "nom": "MB,R,",
+      "code_departement": "AD_MR",
+      "chef_lieu": "Meiganga",
+      "superficie_km2": null,
+      "population": null,
+      "region_id": 1,
+      "id": 4,
+  
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Recherche département
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/departements/search
+ARGS: {"q": "be"}
+RESP: Status 200 (1.638s)
+BODY:
+[
+  {
+    "nom": "BENOOUE",
+    "code_departement": "NO_BE",
+    "chef_lieu": "Garoua",
+    "superficie_km2": null,
+    "population": null,
+    "region_id": 6,
+    "id": 45,
+    "created_at": "2026-01-12T13:29:26.632407",
+    "updated_at": "2026-01-12T13:29:26.632407"
+  }
+]
+
+--------------------------------------------------------------------------------
+TEST: Détail département
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/departements/10
+RESP: Status 200 (1.844s)
+BODY:
+{
+  "nom": "DIAMAR,",
+  "code_departement": "EN_DI",
+  "chef_lieu": "Maroua",
+  "superficie_km2": null,
+  "population": null,
+  "region_id": 4,
+  "id": 10,
+  "created_at": "2026-01-12T13:23:48.926741",
+  "updated_at": "2026-01-12T13:23:48.926741"
+}
+
+--------------------------------------------------------------------------------
+TEST: Communes d'un département
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/departements/10/communes
+RESP: Status 200 (2.151s)
+BODY:
+{
+  "departement_id": 10,
+  "departement_nom": "DIAMAR,",
+  "total": 6,
+  "communes": [
+    {
+      "nom": "BUEA",
+      "code_commune": "COM053",
+      "departement_id": 10,
+      "type_commune": "urbaine",
+      "population": 80000,
+      "superficie_km2": null,
+      "id": 65,
+      "created_at": "2026-01-12T14:33:12.546976",
+      "updated_at": "2026-01-12T14:33:12.546976"
+    },
+    {
+      "nom": "BUEA RURALE",
+      "code_commune": "COM074",
+      "departement_id": 10,
+      "type_commune": "rurale",
+      "population": 12000,
+      "superficie_km2": null,
+      "id": 80,
+      "created_at": "2026-01-12T14:55:31.281330",
+      "updated_at": "2026-01-12T14:55:31.281330"
+    },
+    {
+      "nom": "KONYE",
+      "code_commune": "COM052",
+      "departement_id": 10,
+      "type_commune": "rurale",
+      "population": 18000,
+      "superficie_km2": null,
+      "id": 64,
+      "created_at": "2026-01-12T14:33:12.546976",
+      "updated_at": "2026-01-12T14:33:12.546976"
+    },
+    {
+      "nom": "KONYE RURALE",
+      "code_commune": "COM076",
+      "departement_id": 10,
+      "type_commune": "rurale",
+      "population": 5000,
+      "superficie_km2": null,
+      "id": 82,
+      "created_at": "2026-01-12T14:55:31.281330",
+      "updated_at": "2026-01-12T14:55:31.281330"
+    },
+    {
+      "nom": "TIKO",
+      "code_commune": "COM054",
+      "departement_id": 10,
+      "type_commune": "urbaine",
+      "population": 35000,
+      "superficie_km2": null,
+      "id": 66,
+      "created_at": "2026-01-12T14:33:12.546976",
+      "updated_at": "2026-01-12T14:33:12.546976"
+    },
+    {
+      "nom": "TIKO RURALE",
+      "code_commune": "COM075",
+      "departement_id": 10,
+      "type_commune": "rurale",
+      "population": 9000,
+      "superficie_km2": null,
+      "id": 81,
+      "created_at": "2026-01-12T14:55:31.281330",
+      "updated_at": "2026-01-12T14:55:31.281330"
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Productions d'un département
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/departements/10/productions
+RESP: Status 200 (2.356s)
+BODY:
+{
+  "departement_id": 10,
+  "departement_nom": "DIAMAR,",
+  "annee": null,
+  "statistiques": {
+    "departement_id": 10,
+    "annee": null,
+    "nombre_productions": 0
+  },
+  "total": 0,
+  "productions": []
+}
+
+--------------------------------------------------------------------------------
+TEST: Liste communes (Global)
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/communes/
+ARGS: {"limit": 10}
+RESP: Status 200 (1.844s)
+BODY: (Tronqué - Taille 3024 chars)
+{
+  "total": 110,
+  "items": [
+    {
+      "nom": "MBO",
+      "code_commune": "COM005",
+      "departement_id": 2,
+      "type_commune": "rurale",
+      "population": 8000,
+      "superficie_km2": null,
+      "id": 5,
+      "created_at": "2026-01-12T14:21:18.073028",
+      "updated_at": "2026-01-12T14:21:18.073028"
+    },
+    {
+      "nom": "BOURA",
+      "code_commune": "COM211",
+      "departement_id": 4,
+      "type_commune": "rurale",
+      "population": 1500,
+      "superficie_km2": null,
+      "id": 22,
+      "created_at": "2026-01-12T14:25:21.767442",
+      "updated_at": "2026-01-12T14:25:21.767442"
+    },
+    {
+      "nom": "NGOUNGOU",
+      "code_commune": "COM069",
+      "departement_id": 3,
+      "type_commune": "rurale",
+      "population": 12000,
+      "superficie_km2": null,
+      "id": 75,
+      "created_at": "2026-01-12T14:55:31.281330",
+      "updated_at": "2026-01-12T14:55:31.281330"
+    },
+    {
+      "nom": "NGUIM",
+      "code_commune": "COM003",
+      "departement_id": 1,
+      "type_commune": "rurale",
+      "population": 12000,
+      "superficie_km2": null,
+      "id": 3,
+      "created_at": "2026-01-12T14:21:18.073028",
+      "updated_at": "2026-01-12T14:21:18.073028"
+    },
+    {
+      "nom": "TIBI",
+      "code_commune": "COM004",
+      "departement_id": 2,
+      "type_commune": "rurale",
+      "population": 9000,
+      "superficie_km2": null,
+      "id": 4,
+      "created_at": "2026-01-12T14:21:18.073028",
+      "updated_at": "2026-01-12T14:21:18.073028"
+    },
+    {
+      "nom": "LOME",
+      "code_commune": "COM010",
+      "departement_id": 3,
+      "type_commune": "rurale",
+      "population": 6000,
+      "superficie_km2": null,
+      "id": 10,
+      "created_at": "2026-01-12T14:21:18.073028",
+      "updated_at": "2026-01-12T14:21:18.073028"
+    },
+    {
+      "nom": "NKONG-NI",
+      "code_commune": "COM2613",
+      "departement_id": 41,
+      "type_commune": "rurale",
+      "population": 8000,
+      "superficie_km2": null,
+      "id
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Recherche commune
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/communes/search
+ARGS: {"q": "ya"}
+RESP: Status 200 (1.536s)
+BODY:
+[
+  {
+    "nom": "YAOUNDE III",
+    "code_commune": "COM026",
+    "departement_id": 58,
+    "type_commune": "urbaine",
+    "population": 110000,
+    "superficie_km2": null,
+    "id": 38,
+    "created_at": "2026-01-12T14:33:09.585552",
+    "updated_at": "2026-01-12T14:33:09.585552"
+  },
+  {
+    "nom": "YAOUNDE IV",
+    "code_commune": "COM027",
+    "departement_id": 2,
+    "type_commune": "urbaine",
+    "population": 105000,
+    "superficie_km2": null,
+    "id": 39,
+    "created_at": "2026-01-12T14:33:09.585552",
+    "updated_at": "2026-01-12T14:33:09.585552"
+  },
+  {
+    "nom": "YAOUNDE I",
+    "code_commune": "COM006",
+    "departement_id": 56,
+    "type_commune": "urbaine",
+    "population": 120000,
+    "superficie_km2": null,
+    "id": 6,
+    "created_at": "2026-01-12T14:21:18.073028",
+    "updated_at": "2026-01-12T14:21:18.073028"
+  },
+  {
+    "nom": "YAOUNDE II",
+    "code_commune": "COM007",
+    "departement_id": 57,
+    "type_commune": "urbaine",
+    "population": 110000,
+    "superficie_km2": null,
+    "id": 7,
+    "created_at": "2026-01-12T14:21:18.073028",
+    "updated_at": "2026-01-12T14:21:18.073028"
+  },
+  {
+    "nom": "YABASSI",
+    "code_commune": "COM017",
+    "departement_id": 6,
+    "type_commune": "rurale",
+    "population": 12000,
+    "superficie_km2": null,
+    "id": 29,
+    "created_at": "2026-01-12T14:31:00.192429",
+    "updated_at": "2026-01-12T14:31:00.192429"
+  }
+]
+
+--------------------------------------------------------------------------------
+TEST: Détail commune
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/communes/65
+RESP: Status 200 (1.433s)
+BODY:
+{
+  "nom": "BUEA",
+  "code_commune": "COM053",
+  "departement_id": 10,
+  "type_commune": "urbaine",
+  "population": 80000,
+  "superficie_km2": null,
+  "id": 65,
+  "created_at": "2026-01-12T14:33:12.546976",
+  "updated_at": "2026-01-12T14:33:12.546976"
+}
+
+--------------------------------------------------------------------------------
+TEST: Infrastructures d'une commune
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/communes/65/infrastructures
+RESP: Status 200 (1.745s)
+BODY:
+{
+  "commune_id": 65,
+  "commune_nom": "BUEA",
+  "total": 0,
+  "infrastructures": []
+}
+
+--------------------------------------------------------------------------------
+TEST: Productions d'une commune
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/communes/65/productions
+RESP: Status 200 (2.251s)
+BODY:
+{
+  "commune_id": 65,
+  "commune_nom": "BUEA",
+  "annee": null,
+  "total": 0,
+  "productions": []
+}
+
+--------------------------------------------------------------------------------
+TEST: Résumé commune
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/communes/65/resume
+RESP: Status 200 (2.665s)
+BODY:
+{
+  "id": 65,
+  "nom": "BUEA",
+  "code_commune": "COM053",
+  "departement_id": 10,
+  "type_commune": "urbaine",
+  "population": 80000,
+  "nombre_infrastructures": 0,
+  "nombre_productions": 0
+}
+
+--------------------------------------------------------------------------------
+TEST: Liste produits
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/produits/
+RESP: Status 200 (1.843s)
+BODY: (Tronqué - Taille 5012 chars)
+{
+  "total": 17,
+  "items": [
+    {
+      "nom": "Manioc",
+      "code": "MAN",
+      "categorie_id": 1,
+      "nom_scientifique": null,
+      "unite_mesure": "tonnes",
+      "description": "Culture vivriere principale",
+      "icone": null,
+      "couleur": null,
+      "id": 19,
+      "created_at": "2026-01-13T13:10:32.106634"
+    },
+    {
+      "nom": "Mais",
+      "code": "MAI",
+      "categorie_id": 1,
+      "nom_scientifique": null,
+      "unite_mesure": "tonnes",
+      "description": "Culture vivriere",
+      "icone": null,
+      "couleur": null,
+      "id": 20,
+      "created_at": "2026-01-13T13:10:32.106634"
+    },
+    {
+      "nom": "Cacao",
+      "code": "CAC",
+      "categorie_id": 2,
+      "nom_scientifique": null,
+      "unite_mesure": "tonnes",
+      "description": "Culture dexportation",
+      "icone": null,
+      "couleur": null,
+      "id": 21,
+      "created_at": "2026-01-13T13:10:32.106634"
+    },
+    {
+      "nom": "Cafe",
+      "code": "CAF",
+      "categorie_id": 2,
+      "nom_scientifique": null,
+      "unite_mesure": "tonnes",
+      "description": "Culture dexportation",
+      "icone": null,
+      "couleur": null,
+      "id": 22,
+      "created_at": "2026-01-13T13:10:32.106634"
+    },
+    {
+      "nom": "Bovins",
+      "code": "BOV",
+      "categorie_id": 3,
+      "nom_scientifique": null,
+      "unite_mesure": "tetes",
+      "description": "Elevage de bovins",
+      "icone": null,
+      "couleur": null,
+      "id": 23,
+      "created_at": "2026-01-13T13:10:32.106634"
+    },
+    {
+      "nom": "Ovins",
+      "code": "OVI",
+      "categorie_id": 4,
+      "nom_scientifique": null,
+      "unite_mesure": "tetes",
+      "description": "Elevage de moutons et chevres",
+      "icone": null,
+      "couleur": null,
+      "id": 24,
+      "created_at": "2026-01-13T13:10:32.106634"
+    },
+    {
+      "nom": "Volailles",
+      "code": "VOL",
+      "categorie_id": 5,
+      "nom_scientifique": null,
+      "unite_mesure": "tetes",
+      "description": "Poulet
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Recherche produit
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/produits/search
+ARGS: {"q": "ca"}
+RESP: Status 200 (1.741s)
+BODY:
+[
+  {
+    "nom": "Cacao",
+    "code": "CAC",
+    "categorie_id": 2,
+    "nom_scientifique": null,
+    "unite_mesure": "tonnes",
+    "description": "Culture dexportation",
+    "icone": null,
+    "couleur": null,
+    "id": 21,
+    "created_at": "2026-01-13T13:10:32.106634"
+  },
+  {
+    "nom": "Cafe",
+    "code": "CAF",
+    "categorie_id": 2,
+    "nom_scientifique": null,
+    "unite_mesure": "tonnes",
+    "description": "Culture dexportation",
+    "icone": null,
+    "couleur": null,
+    "id": 22,
+    "created_at": "2026-01-13T13:10:32.106634"
+  },
+  {
+    "nom": "Caprin",
+    "code": "PR-CAP",
+    "categorie_id": 2,
+    "nom_scientifique": null,
+    "unite_mesure": null,
+    "description": null,
+    "icone": null,
+    "couleur": null,
+    "id": 35,
+    "created_at": "2026-02-08T07:51:29.246166"
+  }
+]
+
+--------------------------------------------------------------------------------
+TEST: Détail produit
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/produits/19
+RESP: Status 200 (1.113s)
+BODY:
+{
+  "nom": "Manioc",
+  "code": "MAN",
+  "categorie_id": 1,
+  "nom_scientifique": null,
+  "unite_mesure": "tonnes",
+  "description": "Culture vivriere principale",
+  "icone": null,
+  "couleur": null,
+  "id": 19,
+  "created_at": "2026-01-13T13:10:32.106634"
+}
+
+--------------------------------------------------------------------------------
+TEST: Résumé produit
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/produits/19/resume
+RESP: Status 200 (2.165s)
+BODY:
+{
+  "id": 19,
+  "nom": "Manioc",
+  "code": "MAN",
+  "nom_scientifique": null,
+  "unite_mesure": "tonnes",
+  "categorie_id": 1,
+  "categorie_nom": "Cultures vivrieres",
+  "annee": null,
+  "quantite_totale": 4600.0,
+  "valeur_totale_fcfa": 0.0,
+  "nombre_productions": 5
+}
+
+--------------------------------------------------------------------------------
+TEST: Liste productions (avec filtres)
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/productions/
+ARGS: {"limit": 5, "region_id": 4}
+RESP: Status 200 (2.254s)
+BODY: (Tronqué - Taille 2492 chars)
+{
+  "total": 20,
+  "items": [
+    {
+      "produit_id": 36,
+      "annee": 2025,
+      "region_id": 4,
+      "departement_id": 11,
+      "commune_id": 104,
+      "saison": "Saison A",
+      "quantite": 80.0,
+      "valeur_fcfa": null,
+      "superficie_ha": null,
+      "rendement": null,
+      "nombre_producteurs": null,
+      "source_donnees": null,
+      "fiabilite": null,
+      "notes": null,
+      "id": 93,
+      "created_at": "2026-02-08T07:56:22.629229",
+      "updated_at": "2026-02-08T07:56:22.629229"
+    },
+    {
+      "produit_id": 35,
+      "annee": 2025,
+      "region_id": 4,
+      "departement_id": 11,
+      "commune_id": 104,
+      "saison": "Saison A",
+      "quantite": 100.0,
+      "valeur_fcfa": null,
+      "superficie_ha": null,
+      "rendement": null,
+      "nombre_producteurs": null,
+      "source_donnees": null,
+      "fiabilite": null,
+      "notes": null,
+      "id": 92,
+      "created_at": "2026-02-08T07:56:22.629229",
+      "updated_at": "2026-02-08T07:56:22.629229"
+    },
+    {
+      "produit_id": 27,
+      "annee": 2025,
+      "region_id": 4,
+      "departement_id": 11,
+      "commune_id": 104,
+      "saison": "Saison A",
+      "quantite": 50.0,
+      "valeur_fcfa": null,
+      "superficie_ha": null,
+      "rendement": null,
+      "nombre_producteurs": null,
+      "source_donnees": null,
+      "fiabilite": null,
+      "notes": null,
+      "id": 91,
+      "created_at": "2026-02-08T07:56:22.629229",
+      "updated_at": "2026-02-08T07:56:22.629229"
+    },
+    {
+      "produit_id": 34,
+      "annee": 2025,
+      "region_id": 4,
+      "departement_id": 11,
+      "commune_id": 104,
+      "saison": "Saison A",
+      "quantite": 300.0,
+      "valeur_fcfa": null,
+      "superficie_ha": null,
+      "rendement": null,
+      "nombre_producteurs": null,
+      "source_donnees": null,
+      "fiabilite": null,
+      "notes": null,
+      "id": 68,
+      "created_at": "2026-02-08T07:45:30.306846",
+      "updated_at": "2026-02-08T07:45:30.306846"
+    },
+    
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Années disponibles
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/productions/annees
+RESP: Status 200 (1.433s)
+BODY:
+{
+  "total": 1,
+  "annees": [
+    2025
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Saisons disponibles
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/productions/saisons
+RESP: Status 200 (1.537s)
+BODY:
+{
+  "total": 1,
+  "saisons": [
+    "Saison A"
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Résumé global production
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/productions/resume
+ARGS: {"annee": 2024}
+RESP: Status 200 (2.766s)
+BODY:
+{
+  "annee": 2024,
+  "quantite_totale": 0.0,
+  "valeur_totale_fcfa": 0.0,
+  "nombre_productions": 0,
+  "annees_disponibles": [
+    2025
+  ],
+  "saisons_disponibles": [
+    "Saison A"
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Stats par année
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/productions/par-annee
+ARGS: {"produit_id": 19}
+RESP: Status 200 (1.639s)
+BODY:
+{
+  "produit_id": 19,
+  "region_id": null,
+  "total": 1,
+  "donnees": [
+    {
+      "annee": 2025,
+      "quantite_totale": 4600.0,
+      "valeur_totale": 0,
+      "superficie_totale": 0,
+      "nombre_enregistrements": 5
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Stats par région
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/productions/par-region
+ARGS: {"produit_id": 19}
+RESP: Status 200 (1.233s)
+BODY:
+{
+  "annee": null,
+  "produit_id": 19,
+  "total": 2,
+  "donnees": [
+    {
+      "region_id": 1,
+      "region_nom": "ADAMAOUA",
+      "quantite_totale": 2600.0,
+      "valeur_totale": 0
+    },
+    {
+      "region_id": 4,
+      "region_nom": "EXTREME-NORD",
+      "quantite_totale": 2000.0,
+      "valeur_totale": 0
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Stats par produit
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/productions/par-produit
+ARGS: {"region_id": 4}
+RESP: Status 200 (1.328s)
+BODY: (Tronqué - Taille 2736 chars)
+{
+  "annee": null,
+  "region_id": 4,
+  "total": 17,
+  "donnees": [
+    {
+      "produit_id": 19,
+      "produit_nom": "Manioc",
+      "produit_code": "MAN",
+      "quantite_totale": 2000.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 21,
+      "produit_nom": "Cacao",
+      "produit_code": "CAC",
+      "quantite_totale": 1000.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 30,
+      "produit_nom": "Banane plantain",
+      "produit_code": "PR-BAN",
+      "quantite_totale": 600.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 20,
+      "produit_nom": "Mais",
+      "produit_code": "MAI",
+      "quantite_totale": 600.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 29,
+      "produit_nom": "Riz",
+      "produit_code": "PR-RIZ",
+      "quantite_totale": 400.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 34,
+      "produit_nom": "Igname",
+      "produit_code": "PR-IGN",
+      "quantite_totale": 300.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 32,
+      "produit_nom": "Arachide",
+      "produit_code": "PR-ARA",
+      "quantite_totale": 250.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 31,
+      "produit_nom": "Coton",
+      "produit_code": "PR-COT",
+      "quantite_totale": 200.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 22,
+      "produit_nom": "Cafe",
+      "produit_code": "CAF",
+      "quantite_totale": 200.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 33,
+      "produit_nom": "Sorgho",
+      "produit_code": "PR-SOR",
+      "quantite_totale": 180.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 23,
+      "produit_nom": "Bovins",
+      "produit_code": "BOV",
+      "quantite_totale": 150.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 35,
+      "produit_nom": "Caprin",
+      "produit_code": "PR-CAP",
+      "quantite_totale": 100.0,
+      "valeur_totale": 0
+    },
+    {
+      "produit_id": 24,
+      "produit_nom": "Ovins",
+
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Détail production
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/productions/93
+RESP: Status 200 (1.536s)
+BODY:
+{
+  "produit_id": 36,
+  "annee": 2025,
+  "region_id": 4,
+  "departement_id": 11,
+  "commune_id": 104,
+  "saison": "Saison A",
+  "quantite": 80.0,
+  "valeur_fcfa": null,
+  "superficie_ha": null,
+  "rendement": null,
+  "nombre_producteurs": null,
+  "source_donnees": null,
+  "fiabilite": null,
+  "notes": null,
+  "id": 93,
+  "created_at": "2026-02-08T07:56:22.629229",
+  "updated_at": "2026-02-08T07:56:22.629229"
+}
+
+--------------------------------------------------------------------------------
+TEST: Liste bassins
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/bassins/
+RESP: Status 200 (2.049s)
+BODY:
+{
+  "total": 6,
+  "items": [
+    {
+      "nom": "Bassin Bovins Nord",
+      "code": "BBN",
+      "filiere_id": 2,
+      "description": "Principale zone d'elevage bovin",
+      "produits_dominants": [
+        "Bovins"
+      ],
+      "importance": "majeur",
+      "id": 3,
+      "created_at": "2026-01-13T14:02:43.501970"
+    },
+    {
+      "nom": "Bassin Littoral",
+      "code": "BLIT",
+      "filiere_id": 3,
+      "description": "Zone de peche artisanale en mer",
+      "produits_dominants": [
+        "Poisson littoral"
+      ],
+      "importance": "majeur",
+      "id": 5,
+      "created_at": "2026-01-13T14:02:43.501970"
+    },
+    {
+      "nom": "Bassin Poissons Eau Douce Est",
+      "code": "BPDE",
+      "filiere_id": 3,
+      "description": "Zone de peche dans lacs et rivieres",
+      "produits_dominants": [
+        "Poisson eau douce"
+      ],
+      "importance": "majeur",
+      "id": 4,
+      "created_at": "2026-01-13T14:02:43.501970"
+    },
+    {
+      "nom": "Bassin Cacao Sud",
+      "code": "BCS",
+      "filiere_id": 1,
+      "description": "Zone de production de cacao pour export",
+      "produits_dominants": [
+        "Cacao"
+      ],
+      "importance": "majeur",
+      "id": 2,
+      "created_at": "2026-01-13T14:02:43.501970"
+    },
+    {
+      "nom": "Bassin Manioc Centre",
+      "code": "BMC",
+      "filiere_id": 1,
+      "description": "Zone majeure de production de manioc",
+      "produits_dominants": [
+        "Manioc"
+      ],
+      "importance": "majeur",
+      "id": 1,
+      "created_at": "2026-01-13T14:02:43.501970"
+    },
+    {
+      "nom": "Bassin Extreme-Nord",
+      "code": "BN-EXN",
+      "filiere_id": 1,
+      "description": null,
+      "produits_dominants": null,
+      "importance": null,
+      "id": 8,
+      "created_at": "2026-02-07T18:11:10.912035"
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Recherche bassin
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/bassins/search
+ARGS: {"q": "a"}
+RESP: Status 422 (0.003s)
+BODY:
+{
+  "detail": [
+    {
+      "type": "string_too_short",
+      "loc": [
+        "query",
+        "q"
+      ],
+      "msg": "String should have at least 2 characters",
+      "input": "a",
+      "ctx": {
+        "min_length": 2
+      },
+      "url": "https://errors.pydantic.dev/2.5/v/string_too_short"
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Détail bassin
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/bassins/3
+RESP: Status 200 (1.430s)
+BODY:
+{
+  "nom": "Bassin Bovins Nord",
+  "code": "BBN",
+  "filiere_id": 2,
+  "description": "Principale zone d'elevage bovin",
+  "produits_dominants": [
+    "Bovins"
+  ],
+  "importance": "majeur",
+  "id": 3,
+  "created_at": "2026-01-13T14:02:43.501970"
+}
+
+--------------------------------------------------------------------------------
+TEST: GeoJSON bassin
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/bassins/3/geojson
+RESP: Status 200 (1.537s)
+BODY: (Tronqué - Taille 66159 chars)
+{
+  "type": "Feature",
+  "id": 3,
+  "properties": {
+    "id": 3,
+    "nom": "Bassin Bovins Nord",
+    "code": "BBN",
+    "filiere_id": 2,
+    "description": "Principale zone d'elevage bovin",
+    "importance": "majeur"
+  },
+  "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+      [
+        [
+          [
+            14.28217888,
+            6.000068187
+          ],
+          [
+            14.321649552,
+            6.000041008
+          ],
+          [
+            14.34603405,
+            5.999905109
+          ],
+          [
+            14.368985175,
+            5.999987603
+          ],
+          [
+            14.379947661,
+            5.999982358
+          ],
+          [
+            14.380880355,
+            6.001101495
+          ],
+          [
+            14.380096436,
+            6.004699231
+          ],
+          [
+            14.37858963,
+            6.007791043
+          ],
+          [
+            14.377692223,
+            6.010261537
+          ],
+          [
+            14.378324508,
+            6.011999131
+          ],
+          [
+            14.380188942,
+            6.014134884
+          ],
+          [
+            14.383586884,
+            6.015844821
+          ],
+          [
+            14.386052132,
+            6.016435624
+          ],
+          [
+            14.3895216,
+            6.015068055
+          ],
+          [
+            14.391773223,
+            6.014840604
+          ],
+          [
+            14.395575523,
+            6.01593113
+          ],
+          [
+            14.39751625,
+            6.01539898
+          ],
+          [
+            14.399549485,
+            6.013738155
+          ],
+          [
+            14.401389121,
+            6.01330948
+          ],
+          [
+            14.404576303,
+            6.014406204
+          ],
+          [
+            14.404277801,
+            6.015332222
+          ],
+          [
+            14.402738572,
+            6.015039921
+          ],
+          [
+            14.401406289,
+            6.
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: GeoJSON bassins par filière
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/bassins/filiere/1/geojson
+RESP: Status 200 (2.353s)
+BODY: (Tronqué - Taille 637645 chars)
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 2,
+      "properties": {
+        "id": 2,
+        "nom": "Bassin Cacao Sud",
+        "code": "BCS",
+        "filiere_id": 1,
+        "description": "Zone de production de cacao pour export",
+        "importance": "majeur"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                9.940921784,
+                2.693760633
+              ],
+              [
+                9.912160874,
+                2.661168336
+              ],
+              [
+                9.889111519,
+                2.641698361
+              ],
+              [
+                9.882159233,
+                2.636842251
+              ],
+              [
+                9.881867409,
+                2.636638164
+              ],
+              [
+                9.861195564,
+                2.622199297
+              ],
+              [
+                9.850625993,
+                2.623893739
+              ],
+              [
+                9.843072892,
+                2.625300408
+              ],
+              [
+                9.838705062,
+                2.625793458
+              ],
+              [
+                9.838666915,
+                2.625797749
+              ],
+              [
+                9.838726043,
+                2.626767636
+              ],
+              [
+                9.83914566,
+                2.628485679
+              ],
+              [
+                9.839470863,
+                2.630203725
+              ],
+              [
+                9.839321136,
+                2.631871938
+              ],
+              [
+                9.840205192,
+                2.63602376
+              ],
+              [
+                9.840862273,
+                2.637599946
+              ],
+              [
+                9.841423989,
+                2.639461756
+              ],
+              [
+                9.842220307,
+ 
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Liste zones halieutiques
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/zones-halieutiques/
+RESP: Status 200 (1.840s)
+BODY:
+{
+  "total": 0,
+  "items": []
+}
+
+--------------------------------------------------------------------------------
+TEST: Types de zones
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/zones-halieutiques/types
+RESP: Status 200 (1.607s)
+BODY:
+{
+  "total": 0,
+  "types": []
+}
+
+SKIP: Détail zone - ID manquant pour zone_halieutique_id
+
+SKIP: GeoJSON zone - ID manquant pour zone_halieutique_id
+
+--------------------------------------------------------------------------------
+TEST: Liste infrastructures
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/infrastructures/
+RESP: Status 200 (1.639s)
+BODY:
+{
+  "total": 3,
+  "items": [
+    {
+      "nom": "Port de pˆche Yaound‚ I",
+      "type_infrastructure": "Port",
+      "commune_id": 6,
+      "capacite": "500 bateaux",
+      "adresse": "Yaound‚, quartier central",
+      "contact": "info@portyaounde.cm",
+      "id": 1,
+      "created_at": "2026-01-13T15:09:19.186534"
+    },
+    {
+      "nom": "March‚ Agricole Adama",
+      "type_infrastructure": "March‚",
+      "commune_id": 1,
+      "capacite": "1000 mý",
+      "adresse": "ADAMA centre",
+      "contact": "contact@marche-adama.cm",
+      "id": 2,
+      "created_at": "2026-01-13T15:09:19.186534"
+    },
+    {
+      "nom": "Hangar Bovins Nord",
+      "type_infrastructure": "Hangar",
+      "commune_id": 19,
+      "capacite": "200 tˆtes",
+      "adresse": "BBN zone principale",
+      "contact": "bovin@bbn.cm",
+      "id": 3,
+      "created_at": "2026-01-13T15:09:19.186534"
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Types infrastructures
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/infrastructures/types
+RESP: Status 200 (1.378s)
+BODY:
+{
+  "total": 3,
+  "types": [
+    "Port",
+    "March‚",
+    "Hangar"
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Stats infrastructures
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/infrastructures/stats
+RESP: Status 200 (2.060s)
+BODY:
+{
+  "total_types": 3,
+  "statistiques": [
+    {
+      "type_infrastructure": "Port",
+      "nombre": 1
+    },
+    {
+      "type_infrastructure": "March‚",
+      "nombre": 1
+    },
+    {
+      "type_infrastructure": "Hangar",
+      "nombre": 1
+    }
+  ]
+}
+
+--------------------------------------------------------------------------------
+TEST: Détail infrastructure
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/infrastructures/1
+RESP: Status 200 (1.376s)
+BODY:
+{
+  "nom": "Port de pˆche Yaound‚ I",
+  "type_infrastructure": "Port",
+  "commune_id": 6,
+  "capacite": "500 bateaux",
+  "adresse": "Yaound‚, quartier central",
+  "contact": "info@portyaounde.cm",
+  "id": 1,
+  "created_at": "2026-01-13T15:09:19.186534"
+}
+
+--------------------------------------------------------------------------------
+TEST: GeoJSON infrastructure
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/infrastructures/1/geojson
+RESP: Status 200 (1.331s)
+BODY:
+{
+  "type": "Feature",
+  "id": 1,
+  "properties": {
+    "id": 1,
+    "nom": "Port de pˆche Yaound‚ I",
+    "type_infrastructure": "Port",
+    "commune_id": 6,
+    "capacite": "500 bateaux",
+    "adresse": "Yaound‚, quartier central",
+    "contact": "info@portyaounde.cm"
+  },
+  "geometry": null
+}
+
+--------------------------------------------------------------------------------
+TEST: Stats globales système
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/statistiques/globales
+RESP: Status 200 (5.122s)
+BODY:
+{
+  "total_regions": 10,
+  "total_departements": 58,
+  "total_communes": 110,
+  "total_filieres": 3,
+  "total_categories": 7,
+  "total_produits": 17,
+  "total_productions": 81,
+  "total_infrastructures": 3,
+  "population_totale": 22581000,
+  "superficie_totale_km2": 467314.0
+}
+
+--------------------------------------------------------------------------------
+TEST: Stats globales production
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/statistiques/production
+RESP: Status 200 (2.687s)
+BODY:
+{
+  "annee": null,
+  "quantite_totale": 23280.0,
+  "valeur_totale_fcfa": 0.0,
+  "nombre_enregistrements": 81
+}
+
+--------------------------------------------------------------------------------
+TEST: Evolution temporelle
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/statistiques/evolution
+ARGS: {"produit_id": 19, "annee_debut": 2015, "annee_fin": 2025}
+RESP: Status 200 (1.615s)
+BODY:
+{
+  "produit_id": 19,
+  "region_id": null,
+  "annee_debut": 2015,
+  "annee_fin": 2025,
+  "donnees": [
+    {
+      "annee": 2025,
+      "quantite_totale": 4600.0,
+      "valeur_totale": 0,
+      "superficie_totale": 0,
+      "nombre_enregistrements": 5
+    }
+  ],
+  "variation_pourcentage": null
+}
+
+--------------------------------------------------------------------------------
+TEST: Top régions
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/statistiques/top-regions
+ARGS: {"annee": 2024}
+RESP: Status 200 (1.434s)
+BODY:
+{
+  "titre": "Top régions productrices",
+  "annee": 2024,
+  "produit_id": null,
+  "total_quantite": 0,
+  "classement": []
+}
+
+--------------------------------------------------------------------------------
+TEST: Top produits
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/statistiques/top-produits
+ARGS: {"annee": 2024}
+RESP: Status 200 (1.662s)
+BODY:
+{
+  "titre": "Top produits",
+  "annee": 2024,
+  "region_id": null,
+  "total_quantite": 0,
+  "classement": []
+}
+
+--------------------------------------------------------------------------------
+TEST: Comparaison années
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/statistiques/comparaison/annees
+ARGS: {"annee_reference": 2020, "annee_comparaison": 2024}
+RESP: Status 200 (2.943s)
+BODY:
+{
+  "annee_reference": 2020,
+  "annee_comparaison": 2024,
+  "produit_id": null,
+  "region_id": null,
+  "quantite": {
+    "reference": 0.0,
+    "comparaison": 0.0,
+    "variation_absolue": 0.0,
+    "variation_pourcentage": null
+  },
+  "valeur_fcfa": {
+    "reference": 0.0,
+    "comparaison": 0.0,
+    "variation_absolue": 0.0,
+    "variation_pourcentage": null
+  }
+}
+
+--------------------------------------------------------------------------------
+TEST: Layer Régions
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/geojson/regions
+RESP: Status 200 (5.747s)
+BODY: (Tronqué - Taille 3174805 chars)
+{
+  "type": "FeatureCollection",
+  "name": "regions",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 4,
+      "properties": {
+        "id": 4,
+        "nom": "EXTREME-NORD",
+        "code_region": "EN",
+        "chef_lieu": "Maroua",
+        "population": 3900000,
+        "superficie_km2": 34263.0
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                14.451543808,
+                10.554376603
+              ],
+              [
+                14.448887824,
+                10.555815696
+              ],
+              [
+                14.446364403,
+                10.557255746
+              ],
+              [
+                14.444374085,
+                10.557515145
+              ],
+              [
+                14.44304657,
+                10.558037757
+              ],
+              [
+                14.441188813,
+                10.558297157
+              ],
+              [
+                14.439198495,
+                10.558293342
+              ],
+              [
+                14.437476157,
+                10.556977273
+              ],
+              [
+                14.437080383,
+                10.555400849
+              ],
+              [
+                14.436154365,
+                10.554086685
+              ],
+              [
+                14.434827805,
+                10.553690911
+              ],
+              [
+                14.433104515,
+                10.552900314
+              ],
+              [
+                14.432177544,
+                10.551979066
+              ],
+              [
+                14.430722236,
+                10.550138474
+              ],
+              [
+                14.429662704,
+                10.54908657
+              ],
+              [
+                14.42820263,
+                10.54908371
+              ],
+              [
+                14.425575257,
+                10.549342155
+              ],
+              [
+ 
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Layer Départements
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/geojson/departements
+ARGS: {"region_id": 4}
+RESP: Status 200 (1.462s)
+BODY: (Tronqué - Taille 83036 chars)
+{
+  "type": "FeatureCollection",
+  "name": "departements",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 11,
+      "properties": {
+        "id": 11,
+        "nom": "LOGONE-ET-CHARI",
+        "code_departement": "EN_LC",
+        "region_id": 4,
+        "chef_lieu": "Kouss‚ri"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                15.100000091,
+                10.85
+              ],
+              [
+                15.10000009,
+                10.849999982
+              ],
+              [
+                15.100000085,
+                10.849999965
+              ],
+              [
+                15.100000076,
+                10.84999995
+              ],
+              [
+                15.100000065,
+                10.849999936
+              ],
+              [
+                15.100000051,
+                10.849999925
+              ],
+              [
+                15.100000035,
+                10.849999916
+              ],
+              [
+                15.100000018,
+                10.849999911
+              ],
+              [
+                15.1,
+                10.84999991
+              ],
+              [
+                15.099999982,
+                10.849999911
+              ],
+              [
+                15.099999965,
+                10.849999916
+              ],
+              [
+                15.099999949,
+                10.849999925
+              ],
+              [
+                15.099999935,
+                10.849999936
+              ],
+              [
+                15.099999924,
+                10.84999995
+              ],
+              [
+                15.099999915,
+                10.849999965
+              ],
+              [
+                15.09999991,
+                10.849999982
+              ],
+              [
+                15.099999909,
+                10.85
+              ],
+              [
+                15.09999991,
+                1
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Layer Communes
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/geojson/communes
+ARGS: {"departement_id": 10}
+RESP: Status 200 (2.250s)
+BODY: (Tronqué - Taille 173110 chars)
+{
+  "type": "FeatureCollection",
+  "name": "communes",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 65,
+      "properties": {
+        "id": 65,
+        "nom": "BUEA",
+        "code_commune": "COM053",
+        "departement_id": 10,
+        "type_commune": "urbaine",
+        "population": 80000
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                9.044452667,
+                4.059436322
+              ],
+              [
+                9.043115616,
+                4.060050489
+              ],
+              [
+                9.039936065,
+                4.060407638
+              ],
+              [
+                9.038271904,
+                4.061061859
+              ],
+              [
+                9.034182548,
+                4.062602521
+              ],
+              [
+                9.031952858,
+                4.062728882
+              ],
+              [
+                9.030475616,
+                4.063717843
+              ],
+              [
+                9.030181885,
+                4.064953804
+              ],
+              [
+                9.029375077,
+                4.065090657
+              ],
+              [
+                9.02803421,
+                4.066889762
+              ],
+              [
+                9.026312829,
+                4.06882906
+              ],
+              [
+                9.024827957,
+                4.069223881
+              ],
+              [
+                9.026342393,
+                4.070607186
+              ],
+              [
+                9.02851677,
+                4.072370529
+              ],
+              [
+                9.030892371,
+                4.073935985
+              ],
+              [
+                9.032917976,
+                4.075598717
+              ],
+              [
+                9.034796714,
+                4.077060699
+              ],
+              [
+                9.036822319,
+        
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Layer Zones Halieutiques
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/geojson/zones-halieutiques
+RESP: Status 200 (1.322s)
+BODY:
+{
+  "type": "FeatureCollection",
+  "name": "zones_halieutiques",
+  "features": []
+}
+
+--------------------------------------------------------------------------------
+TEST: Layer Bassins
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/geojson/bassins
+RESP: Status 200 (5.483s)
+BODY: (Tronqué - Taille 921349 chars)
+{
+  "type": "FeatureCollection",
+  "name": "bassins_production",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 3,
+      "properties": {
+        "id": 3,
+        "nom": "Bassin Bovins Nord",
+        "code": "BBN",
+        "filiere_id": 2,
+        "description": "Principale zone d'elevage bovin",
+        "importance": "majeur"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                14.28217888,
+                6.000068187
+              ],
+              [
+                14.321649552,
+                6.000041008
+              ],
+              [
+                14.34603405,
+                5.999905109
+              ],
+              [
+                14.368985175,
+                5.999987603
+              ],
+              [
+                14.379947661,
+                5.999982358
+              ],
+              [
+                14.380880355,
+                6.001101495
+              ],
+              [
+                14.380096436,
+                6.004699231
+              ],
+              [
+                14.37858963,
+                6.007791043
+              ],
+              [
+                14.377692223,
+                6.010261537
+              ],
+              [
+                14.378324508,
+                6.011999131
+              ],
+              [
+                14.380188942,
+                6.014134884
+              ],
+              [
+                14.383586884,
+                6.015844821
+              ],
+              [
+                14.386052132,
+                6.016435624
+              ],
+              [
+                14.3895216,
+                6.015068055
+              ],
+              [
+                14.391773223,
+                6.014840604
+              ],
+              [
+                14.395575523,
+                6.01593113
+              ],
+              [
+                14.39751625,
+                6.01539898
+              ],
+         
+... [Suite tronquée]
+
+--------------------------------------------------------------------------------
+TEST: Layer Infrastructures
+--------------------------------------------------------------------------------
+REQ : GET http://localhost:8000/api/v1/geojson/infrastructures
+ARGS: {"commune_id": 65}
+RESP: Status 200 (1.331s)
+BODY:
+{
+  "type": "FeatureCollection",
+  "name": "infrastructures",
+  "features": []
+}
+

@@ -2,7 +2,7 @@ from sqlalchemy import Column, Integer, String, Numeric, DateTime, ForeignKey
 from sqlalchemy.sql import func
 from geoalchemy2 import Geometry
 from app.core.database import Base
-
+from sqlalchemy.orm import relationship
 
 class Departement(Base):
     """Modèle pour la table departements."""

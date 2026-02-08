@@ -1,0 +1,122 @@
+================================================================================
+RAPPORT DE VALIDATION DE LA BASE DE DONNÉES
+Projet Web-Mapping - Bassins de Production du Cameroun
+================================================================================
+Date: 07/02/2026 22:18:43
+Base: traitement_qasa
+================================================================================
+
+1. COUVERTURE GÉOGRAPHIQUE
+--------------------------------------------------------------------------------
+   Régions: 10/10 ✓
+   Départements: 58/58 ✓
+   Communes: 110/360 (min) ✗
+   Régions sans géométrie: 1 ✗
+   Départements sans géométrie: 29 ✗
+   Communes avec géométrie: 80.0% ✗
+   Départements orphelins: 0 ✓
+   Communes orphelines: 0 ✓
+
+   Score section: 9/20
+
+2. COUVERTURE AGRICULTURE
+--------------------------------------------------------------------------------
+   Catégories agricoles: 0/5 (min) ✗
+   Produits agricoles: 0/15 (min) ✗
+   - Cacao: Présent (1 régions) ✓
+   - Cafe: Présent (0 régions) ✓
+   - Mais: Présent (1 régions) ✓
+   - Manioc: Présent (1 régions) ✓
+   - Riz: Absent (0 régions) ✗
+   - Banane plantain: Absent (0 régions) ✗
+   - Coton: Absent (0 régions) ✗
+   - Arachide: Absent (0 régions) ✗
+   - Sorgho: Absent (0 régions) ✗
+   - Igname: Absent (0 régions) ✗
+
+   Score section: 0/15
+
+3. COUVERTURE ÉLEVAGE
+--------------------------------------------------------------------------------
+   Catégories d'élevage: 0/4 (min) ✗
+   Produits d'élevage: 0/8 (min) ✗
+   - Bovin: Présent (1 régions) ✓
+   - Ovin: Présent (1 régions) ✓
+   - Caprin: Absent (0 régions) ✗
+   - Volaille: Présent (0 régions) ✓
+   - Porcin: Absent (0 régions) ✗
+
+   Score section: 0.0/15
+
+4. COUVERTURE PÊCHE
+--------------------------------------------------------------------------------
+   Catégories de pêche: 0/2 (min) ✗
+   Produits de pêche: 0/6 (min) ✗
+   Zones halieutiques: 0/10 (min) ✗
+   - Lac Tchad: Absent ✗
+   - Fleuve Sanaga: Absent ✗
+   - Fleuve Benoue: Absent ✗
+   - Littoral Kribi: Absent ✗
+   - Littoral Douala: Absent ✗
+   - Lac Nyos: Absent ✗
+   - Fleuve Wouri: Absent ✗
+
+   Score section: 0.0/10
+
+5. QUALITÉ DES DONNÉES DE PRODUCTION
+--------------------------------------------------------------------------------
+   Nombre de productions: 9/500 (min) ✗
+   Complétude produit_id: 100.0% ✓
+   Complétude annee: 100.0% ✓
+   Complétude quantite: 100.0% ✓
+   Avec localisation: 100.0% ✓
+   Avec valeur_fcfa: 0.0% ✗
+   Valeurs négatives: 0 ✓
+   Années invalides: 0 ✓
+   Années couvertes: 1/3 (min) ✗
+
+   Score section: 8/15
+
+6. BASSINS DE PRODUCTION
+--------------------------------------------------------------------------------
+   Nombre de bassins: 6/15 (min) ✗
+   Bassins sans géométrie: 0 ✓
+   Bassins avec < 3 communes: 1 ✗
+   - Bassin Cacaoyer: Absent ✗
+   - Bassin Cotonnier: Absent ✗
+   - Bassin Maïs: Absent ✗
+   - Bassin Bananier: Absent ✗
+   - Bassin Bovin: Présent ✓
+   - Bassin Pêche: Absent ✗
+
+   Score section: 2.5/10
+
+7. INFRASTRUCTURES
+--------------------------------------------------------------------------------
+   Nombre d'infrastructures: 3/50 (min) ✗
+   Marchés: 0/20 (min) ✗
+   Abattoirs: 0/10 (min) ✗
+   Ports de pêche: 1/5 (min) ✗
+   Infrastructures sans géométrie: 3 ✗
+
+   Score section: 0/5
+
+8. VALIDATION TECHNIQUE
+--------------------------------------------------------------------------------
+   Erreurs d'intégrité référentielle: 9 ✗
+   Codes en doublon: 0 ✓
+   SRID correct (4326): ✓
+
+   Score section: 5/10
+
+================================================================================
+SCORE FINAL DE VALIDATION
+================================================================================
+
+Score obtenu: 24.5/100
+Pourcentage: 24.5%
+
+Niveau de qualité: INSUFFISANT
+Commentaire: Qualité insuffisante, corrections majeures requises.
+
+================================================================================

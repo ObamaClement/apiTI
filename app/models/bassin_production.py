@@ -2,7 +2,7 @@ from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey, ARRA
 from sqlalchemy.sql import func
 from geoalchemy2 import Geometry
 from app.core.database import Base
-
+#from sqlalchemy.orm import relationship
 
 class BassinProduction(Base):
     """Modèle pour la table bassins_production."""
@@ -21,7 +21,7 @@ class BassinProduction(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     
     # Relations (seront ajoutées après création de tous les modèles)
-    # filiere = relationship("Filiere", back_populates="bassins")
+   # filiere = relationship("Filiere", back_populates="bassins")
     
     def __repr__(self):
         return f"<BassinProduction(id={self.id}, nom='{self.nom}')>"

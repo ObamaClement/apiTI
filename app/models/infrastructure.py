@@ -2,7 +2,7 @@ from sqlalchemy import Column, Integer, String, Text, DateTime, ForeignKey
 from sqlalchemy.sql import func
 from geoalchemy2 import Geometry
 from app.core.database import Base
-
+from sqlalchemy.orm import relationship
 
 class Infrastructure(Base):
     """Modèle pour la table infrastructures."""
@@ -21,7 +21,7 @@ class Infrastructure(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     
     # Relations (seront ajoutées après)
-    # commune = relationship("Commune", back_populates="infrastructures")
+    #commune = relationship("Commune", back_populates="infrastructures")
     
     def __repr__(self):
         return f"<Infrastructure(id={self.id}, nom='{self.nom}')>"

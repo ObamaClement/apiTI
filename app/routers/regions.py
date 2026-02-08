@@ -1,19 +1,20 @@
 """
 Regions Router
 ==============
-Endpoints pour les régions. 
+Endpoints pour les régions.
 """
 
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
-from app.core. database import get_db
+from app.core.database import get_db
 from app.services.region import region_service
 from app.schemas.region import (
     RegionResponse,
     RegionListResponse
 )
+from app.schemas.departement import DepartementResponse
 
 router = APIRouter()
 
@@ -26,17 +27,17 @@ router = APIRouter()
 )
 def get_regions(
     skip: int = 0,
-    limit:  int = 100,
+    limit: int = 100,
     db: Session = Depends(get_db)
 ):
     """
-    Récupère la liste des régions. 
+    Récupère la liste des régions.
     
-    - **skip**:  Nombre d'éléments à sauter (pagination)
+    - **skip**: Nombre d'éléments à sauter (pagination)
     - **limit**: Nombre maximum d'éléments à retourner
     """
     regions = region_service.get_multi(db, skip=skip, limit=limit)
-    total = region_service. count(db)
+    total = region_service.count(db)
     
     return {
         "total": total,
@@ -72,7 +73,7 @@ def search_regions(
 )
 def get_region(
     region_id: int,
-    db:  Session = Depends(get_db)
+    db: Session = Depends(get_db)
 ):
     """
     Récupère une région par son ID.
@@ -95,12 +96,12 @@ def get_region(
 )
 def get_region_departements(
     region_id: int,
-    db:  Session = Depends(get_db)
+    db: Session = Depends(get_db)
 ):
     """
-    Récupère les départements d'une région. 
+    Récupère les départements d'une région.
     
-    - **region_id**:  ID de la région
+    - **region_id**: ID de la région
     """
     region = region_service.get(db, region_id)
     if not region:
@@ -109,12 +110,19 @@ def get_region_departements(
             detail=f"Région avec l'ID {region_id} non trouvée"
         )
     
-    departements = region_service. get_departements(db, region_id)
+    departements = region_service.get_departements(db, region_id)
+    
+    # Sérialiser via le schéma Pydantic pour exclure geom
+    departements_data = [
+        DepartementResponse.model_validate(dept).model_dump()
+        for dept in departements
+    ]
+    
     return {
         "region_id": region_id,
         "region_nom": region.nom,
-        "total": len(departements),
-        "departements": departements
+        "total": len(departements_data),
+        "departements": departements_data
     }
 
 
@@ -124,7 +132,7 @@ def get_region_departements(
     description="Récupère les statistiques de production d'une région."
 )
 def get_region_productions(
-    region_id:  int,
+    region_id: int,
     annee: Optional[int] = Query(default=None, description="Filtrer par année"),
     produit_id: Optional[int] = Query(default=None, description="Filtrer par produit"),
     limit: int = Query(default=100, le=500, description="Nombre maximum de résultats"),
@@ -152,7 +160,7 @@ def get_region_productions(
     
     return {
         "region_id": region_id,
-        "region_nom": region. nom,
+        "region_nom": region.nom,
         "annee": annee,
         "statistiques": stats,
         "total": len(productions),

@@ -1,19 +1,20 @@
 """
 Departements Router
 ===================
-Endpoints pour les départements. 
+Endpoints pour les départements.
 """
 
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
-from app.core. database import get_db
+from app.core.database import get_db
 from app.services.departement import departement_service
-from app.schemas. departement import (
+from app.schemas.departement import (
     DepartementResponse,
     DepartementListResponse
 )
+from app.schemas.commune import CommuneResponse
 
 router = APIRouter()
 
@@ -35,7 +36,7 @@ def get_departements(
     
     - **skip**: Nombre d'éléments à sauter (pagination)
     - **limit**: Nombre maximum d'éléments à retourner
-    - **region_id**:  Filtrer par région (optionnel)
+    - **region_id**: Filtrer par région (optionnel)
     """
     if region_id:
         departements = departement_service.get_by_region(db, region_id)
@@ -104,7 +105,7 @@ def get_departement_communes(
     db: Session = Depends(get_db)
 ):
     """
-    Récupère les communes d'un département. 
+    Récupère les communes d'un département.
     
     - **departement_id**: ID du département
     """
@@ -116,11 +117,18 @@ def get_departement_communes(
         )
     
     communes = departement_service.get_communes(db, departement_id)
+    
+    # Sérialiser via le schéma Pydantic pour exclure geom/centroid
+    communes_data = [
+        CommuneResponse.model_validate(commune).model_dump()
+        for commune in communes
+    ]
+    
     return {
         "departement_id": departement_id,
         "departement_nom": departement.nom,
-        "total": len(communes),
-        "communes": communes
+        "total": len(communes_data),
+        "communes": communes_data
     }
 
 
@@ -139,7 +147,7 @@ def get_departement_productions(
     """
     Récupère les productions d'un département.
     
-    - **departement_id**:  ID du département
+    - **departement_id**: ID du département
     - **annee**: Année spécifique (optionnel)
     - **produit_id**: Produit spécifique (optionnel)
     - **limit**: Nombre maximum de résultats
@@ -151,7 +159,7 @@ def get_departement_productions(
             detail=f"Département avec l'ID {departement_id} non trouvé"
         )
     
-    productions = departement_service. get_productions(
+    productions = departement_service.get_productions(
         db, departement_id, annee=annee, produit_id=produit_id, limit=limit
     )
     stats = departement_service.get_productions_stats(db, departement_id, annee=annee)

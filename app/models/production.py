@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, Numeric, Text, DateTime, ForeignKey
 from sqlalchemy.sql import func
 from app.core.database import Base
-
+from sqlalchemy.orm import relationship
 
 class Production(Base):
     """Modèle pour la table productions."""
@@ -28,7 +28,7 @@ class Production(Base):
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
     
     # Relations (seront ajoutées après création de tous les modèles)
-    # produit = relationship("Produit", back_populates="productions")
+    produit = relationship("Produit", back_populates="productions")
     # commune = relationship("Commune", back_populates="productions")
     # departement = relationship("Departement", back_populates="productions")
     # region = relationship("Region", back_populates="productions")

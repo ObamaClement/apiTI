@@ -1,7 +1,7 @@
 """
 Communes Router
 ===============
-Endpoints pour les communes. 
+Endpoints pour les communes.
 """
 
 from typing import List, Optional
@@ -9,11 +9,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app. services.commune import commune_service
+from app.services.commune import commune_service
 from app.schemas.commune import (
     CommuneResponse,
     CommuneListResponse
 )
+from app.schemas.infrastructure import InfrastructureResponse
 
 router = APIRouter()
 
@@ -25,7 +26,7 @@ router = APIRouter()
     description="Récupère la liste de toutes les communes."
 )
 def get_communes(
-    skip:  int = 0,
+    skip: int = 0,
     limit: int = 100,
     departement_id: Optional[int] = Query(default=None, description="Filtrer par département"),
     type_commune: Optional[str] = Query(default=None, description="Filtrer par type (urbaine, rurale)"),
@@ -37,7 +38,7 @@ def get_communes(
     - **skip**: Nombre d'éléments à sauter (pagination)
     - **limit**: Nombre maximum d'éléments à retourner
     - **departement_id**: Filtrer par département (optionnel)
-    - **type_commune**:  Filtrer par type (optionnel)
+    - **type_commune**: Filtrer par type (optionnel)
     """
     if departement_id:
         communes = commune_service.get_by_departement(db, departement_id)
@@ -51,11 +52,11 @@ def get_communes(
     
     return {
         "total": total,
-        "items":  communes
+        "items": communes
     }
 
 
-@router. get(
+@router.get(
     "/search",
     response_model=List[CommuneResponse],
     summary="Recherche de communes",
@@ -74,7 +75,7 @@ def search_communes(
     - **limit**: Nombre maximum de résultats
     - **departement_id**: Filtrer par département (optionnel)
     """
-    return commune_service. search(db, q, limit, departement_id)
+    return commune_service.search(db, q, limit, departement_id)
 
 
 @router.get(
@@ -108,7 +109,7 @@ def get_commune(
 )
 def get_commune_infrastructures(
     commune_id: int,
-    db:  Session = Depends(get_db)
+    db: Session = Depends(get_db)
 ):
     """
     Récupère les infrastructures d'une commune.
@@ -123,11 +124,18 @@ def get_commune_infrastructures(
         )
     
     infrastructures = commune_service.get_infrastructures(db, commune_id)
+    
+    # Sérialiser via le schéma Pydantic pour exclure geom
+    infrastructures_data = [
+        InfrastructureResponse.model_validate(infra).model_dump()
+        for infra in infrastructures
+    ]
+    
     return {
         "commune_id": commune_id,
         "commune_nom": commune.nom,
-        "total":  len(infrastructures),
-        "infrastructures": infrastructures
+        "total": len(infrastructures_data),
+        "infrastructures": infrastructures_data
     }
 
 

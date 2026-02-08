@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, Text, DateTime
 from sqlalchemy.sql import func
 from app.core.database import Base
-
+from sqlalchemy.orm import relationship
 
 class Filiere(Base):
     """Modèle pour la table filieres."""
@@ -18,7 +18,7 @@ class Filiere(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     
     # Relations (seront ajoutées après création des modèles liés)
-    # categories = relationship("CategorieProduit", back_populates="filiere")
+    categories = relationship("CategorieProduit", back_populates="filiere")
     # bassins = relationship("BassinProduction", back_populates="filiere")
     
     def __repr__(self):
